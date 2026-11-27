@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TARPUY MATRICULA 2027 - Formulario de continuidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bosque: #123A2B;
+  --musgo: #2F6B4F;
+  --niebla: #EEF3EA;
+  --hoja: #8DB33F;
+  --gallito: #EF4F1A;
+  --boton: #CF3E0D;
+  --tinta: #17211C;
+  --borde: #BFCDB7;
+  --error: #B3261E;
+  --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --texto: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--niebla); color: var(--tinta); font: 400 1.0625rem/1.5 var(--texto); }
+
+/* ---------- Banda superior ---------- */
+.banda { background: var(--bosque); color: #fff; }
+.banda__interior { max-width: 880px; margin: 0 auto; padding: 36px 20px 0; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0 24px; }
+.banda__texto { flex: 1 1 340px; padding-bottom: 36px; }
+h1 { margin: 0; font: 800 clamp(2rem, 6vw, 3.1rem)/1.02 var(--display); letter-spacing: -0.01em; }
+.sub { margin: 6px 0 0; font: 600 clamp(1.25rem, 3.4vw, 1.6rem)/1.2 var(--display); color: var(--hoja); }
+.intro { margin: 16px 0 0; max-width: 34ch; color: #DCE8D6; }
+
+/* ---------- Gallito ---------- */
+.escena { position: relative; flex: 0 0 auto; width: min(100%, 300px); margin-left: auto; margin-right: auto; }
+.escena svg { display: block; width: 100%; height: auto; overflow: visible; }
+.globo { position: absolute; top: 2px; left: -8px; margin: 0; max-width: 150px; padding: 8px 12px; background: #fff; color: var(--tinta); border-radius: 14px; font: 700 0.9rem/1.25 var(--texto); opacity: 0; animation: aparece .5s ease 2.9s forwards; }
+.globo::after { content: ""; position: absolute; right: 18px; bottom: -7px; width: 14px; height: 14px; background: #fff; transform: rotate(45deg); }
+@keyframes aparece { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.ave { animation: llegada 2.8s cubic-bezier(.22,.8,.3,1) both; }
+@keyframes llegada {
+  0%   { transform: translate(360px,-190px) rotate(10deg); }
+  60%  { transform: translate(50px,-40px) rotate(4deg); }
+  85%  { transform: translate(0,-12px) rotate(0); }
+  100% { transform: translate(0,0); }
+}
+.ala { transform-box: view-box; transform-origin: 150px 98px; animation: aleteo .2s ease-in-out 12 alternate, pliegue .4s ease-out 2.4s forwards; }
+@keyframes aleteo { from { transform: rotate(-55deg); } to { transform: rotate(14deg); } }
+@keyframes pliegue { from { transform: rotate(-55deg); } to { transform: rotate(0); } }
+.cabeza { transform-box: view-box; transform-origin: 112px 100px; animation: mirar 4.5s ease-in-out 3.2s infinite; }
+@keyframes mirar { 0%,100% { transform: rotate(0); } 30% { transform: rotate(-5deg); } 62% { transform: rotate(3deg); } }
+.cola { transform-box: view-box; transform-origin: 175px 122px; animation: cola 3.5s ease-in-out 3.4s infinite; }
+@keyframes cola { 0%,90%,100% { transform: rotate(0); } 94% { transform: rotate(-7deg); } 97% { transform: rotate(3deg); } }
+
+/* ---------- Formulario ---------- */
+main { max-width: 640px; margin: 0 auto; padding: 28px 20px 64px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.seccion { padding: 0 0 28px; margin-bottom: 28px; border-bottom: 1px solid var(--borde); }
+.seccion:last-of-type { border-bottom: 0; }
+legend { padding: 0; margin-bottom: 14px; font: 800 1.35rem/1.2 var(--display); color: var(--bosque); }
+label.campo { display: block; margin-bottom: 16px; font-weight: 700; font-size: .95rem; }
+.campo input, .campo select { display: block; width: 100%; height: 48px; margin-top: 6px; padding: 0 12px; font: 400 1rem var(--texto); color: var(--tinta); background: #fff; border: 1.5px solid var(--borde); border-radius: 8px; }
+.campo select { appearance: auto; }
+.campo input:hover, .campo select:hover { border-color: var(--musgo); }
+:focus-visible { outline: 3px solid var(--gallito); outline-offset: 2px; }
+.fila { display: grid; gap: 0 16px; grid-template-columns: 1fr; }
+@media (min-width: 560px) { .fila { grid-template-columns: 1fr 1fr; } }
+
+.pregunta { margin: 0 0 10px; font-weight: 700; }
+.opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.opcion { position: relative; }
+.opcion input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; margin: 0; }
+.opcion span { display: flex; align-items: center; justify-content: center; min-height: 56px; background: #fff; border: 2px solid var(--borde); border-radius: 12px; font: 800 1.2rem var(--display); transition: background .15s, color .15s, border-color .15s; }
+.opcion input:checked + span { background: var(--bosque); border-color: var(--bosque); color: #fff; }
+.opcion input:focus-visible + span { outline: 3px solid var(--gallito); outline-offset: 2px; }
+
+.alumno { padding: 18px 16px 2px; margin-bottom: 16px; background: #fff; border: 1.5px solid var(--borde); border-left: 6px solid var(--hoja); border-radius: 4px 12px 12px 4px; }
+.alumno__cab { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.alumno__cab h3 { margin: 0; font: 800 1.05rem var(--display); }
+.quitar { background: none; border: 0; color: var(--error); font: 700 .9rem var(--texto); text-decoration: underline; cursor: pointer; padding: 6px; }
+.agregar { width: 100%; min-height: 48px; background: transparent; color: var(--bosque); border: 2px dashed var(--musgo); border-radius: 10px; font: 700 1rem var(--texto); cursor: pointer; }
+.agregar:hover { background: #fff; }
+.agregar[hidden] { display: none; }
+
+.error { margin: 20px 0 0; padding: 12px 14px; background: #FDECEA; color: var(--error); border-left: 5px solid var(--error); border-radius: 4px; font-weight: 500; }
+.error ul { margin: 0; padding-left: 18px; }
+.enviar { display: block; width: 100%; min-height: 58px; margin-top: 24px; background: var(--boton); color: #fff; border: 0; border-radius: 12px; font: 800 1.2rem var(--display); cursor: pointer; }
+.enviar:hover { background: #B73609; }
+.enviar:disabled { opacity: .7; cursor: wait; }
+.trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ---------- Gracias ---------- */
+.gracias { max-width: 560px; margin: 0 auto; padding: 36px 20px 64px; text-align: center; }
+.gracias .escena { margin: 0 auto; }
+.gracias .globo { left: auto; right: -6px; top: 6px; }
+.gracias h2 { margin: 12px 0 8px; font: 800 clamp(1.8rem, 5vw, 2.4rem)/1.1 var(--display); color: var(--bosque); }
+.gracias p { margin: 0 auto 12px; max-width: 44ch; }
+.gracias .nota { color: #4A5A50; font-size: .95rem; }
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ave, .ala, .cabeza, .cola { animation: none !important; }
+  .globo { animation: none; opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<header class="banda" id="banda">
+  <div class="banda__interior">
+    <div class="banda__texto">
+      <h1>TARPUY MATRICULA 2027</h1>
+      <p class="sub">Formulario de continuidad</p>
+      <p class="intro">Cuéntenos si sus hijos continúan el próximo año. Le tomará menos de dos minutos.</p>
+    </div>
+    <div class="escena" id="escena-inicio"></div>
+  </div>
+</header>
+
+<main id="principal">
+  <form id="form">
+    <fieldset class="seccion">
+      <legend>Datos del padre de familia</legend>
+      <label class="campo">Nombres y apellidos del apoderado
+        <input name="nombre" autocomplete="name" required minlength="3" maxlength="120">
+      </label>
+      <div class="fila">
+        <label class="campo">DNI del apoderado
+          <input name="dni" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="off" required title="8 números">
+        </label>
+        <label class="campo">Teléfono
+          <input name="telefono" type="tel" autocomplete="tel" pattern="[0-9+ ]{7,15}" maxlength="15" required title="Solo números">
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset class="seccion">
+      <legend>Continuidad de su(s) menor(es) hijo(s)</legend>
+      <p class="pregunta" id="q-continua">¿Continúa para el año 2027?</p>
+      <div class="opciones" role="radiogroup" aria-labelledby="q-continua">
+        <label class="opcion"><input type="radio" name="continua" value="si" required><span>Sí</span></label>
+        <label class="opcion"><input type="radio" name="continua" value="no"><span>No</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="seccion" id="sec-alumnos" hidden disabled>
+      <legend>Datos del alumno</legend>
+      <div id="lista-alumnos"></div>
+      <button type="button" class="agregar" id="btn-agregar">Agregar otro hijo</button>
+    </fieldset>
+
+    <div class="trampa" aria-hidden="true">
+      <label>No llenar este campo <input name="web" tabindex="-1" autocomplete="off"></label>
+    </div>
+
+    <div class="error" id="error" role="alert" hidden></div>
+    <button class="enviar" type="submit" id="btn-enviar">Enviar respuesta</button>
+  </form>
+</main>
+
+<section class="gracias" id="gracias" hidden aria-live="polite">
+  <div class="escena" id="escena-gracias"></div>
+  <h2>¡Gracias, familia Tarpuy!</h2>
+  <p id="gracias-detalle"></p>
+  <p class="nota">Si necesita corregir algo, vuelva a enviar el formulario con el mismo DNI del apoderado: se guarda su última respuesta.</p>
+</section>
+
+<template id="tpl-gallito">
+<svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gallito de las rocas">
+  <!-- rama -->
+  <path d="M6 170 Q120 158 254 172" stroke="#A67C52" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <ellipse cx="40" cy="162" rx="14" ry="6" fill="#8DB33F" transform="rotate(-25 40 162)"/>
+  <ellipse cx="228" cy="165" rx="15" ry="6" fill="#8DB33F" transform="rotate(20 228 165)"/>
+  <ellipse cx="205" cy="176" rx="12" ry="5" fill="#6E9A2E" transform="rotate(-15 205 176)"/>
+  <g class="ave">
+    <!-- patas -->
+    <path d="M122 146 L120 164 M118 164 h10 M146 148 L148 166 M144 166 h10" stroke="#E0A03A" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <!-- cola -->
+    <path class="cola" d="M176 116 L240 148 L228 160 L168 136 Z" fill="#17211C"/>
+    <!-- cuerpo -->
+    <ellipse cx="135" cy="112" rx="50" ry="38" fill="#EF4F1A"/>
+    <ellipse cx="124" cy="124" rx="34" ry="24" fill="#F36A2E"/>
+    <!-- ala -->
+    <g class="ala">
+      <path d="M150 94 Q206 98 216 142 Q180 152 140 122 Z" fill="#17211C"/>
+      <path d="M164 118 Q196 124 207 141 Q182 144 158 130 Z" fill="#B9C2C4"/>
+    </g>
+    <!-- cabeza y cresta -->
+    <g class="cabeza">
+      <circle cx="98" cy="84" r="22" fill="#EF4F1A"/>
+      <ellipse cx="102" cy="58" rx="31" ry="27" fill="#EF4F1A" stroke="#C93A0E" stroke-width="2.5"/>
+      <path d="M76 62 Q102 34 128 62" stroke="#C93A0E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M70 90 L55 96 L71 99 Z" fill="#F2B84B"/>
+      <circle cx="84" cy="91" r="5.5" fill="#FFE9A0"/>
+      <circle cx="83" cy="91" r="2.6" fill="#17211C"/>
+    </g>
+  </g>
+</svg>
+</template>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const form = $('#form');
+  let GRADOS = [];
+  let MAX = 8;
+
+  // Monta el gallito en un contenedor (se vuelve a montar para repetir la animación).
+  function montarGallito(el, texto) {
+    el.replaceChildren();
+    const globo = document.createElement('p');
+    globo.className = 'globo';
+    globo.textContent = texto;
+    el.append(globo, $('#tpl-gallito').content.cloneNode(true));
+  }
+  montarGallito($('#escena-inicio'), '¡Bienvenidos!');
+
+  const opcionesGrados = (sel) =>
+    '<option value="">Seleccione</option>' +
+    GRADOS.map((g) => `<option${g === sel ? ' selected' : ''}>${g}</option>`).join('');
+
+  function nuevoAlumno() {
+    const div = document.createElement('div');
+    div.className = 'alumno';
+    div.innerHTML = `
+      <div class="alumno__cab"><h3></h3><button type="button" class="quitar">Quitar</button></div>
+      <label class="campo">Nombres y apellidos del alumno
+        <input name="a-nombre" required minlength="3" maxlength="120" autocomplete="off"></label>
+      <div class="fila">
+        <label class="campo">Grado actual<select name="a-actual" required>${opcionesGrados()}</select></label>
+        <label class="campo">DNI del alumno
+          <input name="a-dni" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" required autocomplete="off" title="8 números"></label>
+      </div>
+      <label class="campo">Grado al que pasa en 2027<select name="a-siguiente" required>${opcionesGrados()}</select></label>`;
+    const actual = $('[name=a-actual]', div);
+    const sig = $('[name=a-siguiente]', div);
+    // Sugerimos el grado siguiente; la familia puede cambiarlo.
+    actual.addEventListener('change', () => {
+      if (sig.dataset.manual) return;
+      const i = GRADOS.indexOf(actual.value);
+      sig.value = i >= 0 && GRADOS[i + 1] ? GRADOS[i + 1] : '';
+    });
+    sig.addEventListener('change', () => { sig.dataset.manual = '1'; });
+    $('.quitar', div).addEventListener('click', () => { div.remove(); renumerar(); });
+    return div;
+  }
+
+  function renumerar() {
+    const bloques = [...document.querySelectorAll('.alumno')];
+    bloques.forEach((b, i) => {
+      $('h3', b).textContent = `Alumno ${i + 1}`;
+      $('.quitar', b).hidden = bloques.length === 1;
+    });
+    $('#btn-agregar').hidden = bloques.length >= MAX;
+  }
+
+  function agregarAlumno() {
+    $('#lista-alumnos').append(nuevoAlumno());
+    renumerar();
+  }
+
+  // Sí / No
+  form.addEventListener('change', (e) => {
+    if (e.target.name !== 'continua') return;
+    const si = e.target.value === 'si';
+    const sec = $('#sec-alumnos');
+    sec.hidden = !si;
+    sec.disabled = !si; // un grupo deshabilitado no se valida ni se envía
+    if (si && !$('.alumno')) agregarAlumno();
+  });
+  $('#btn-agregar').addEventListener('click', agregarAlumno);
+
+  function mostrarErrores(lista) {
+    const box = $('#error');
+    box.replaceChildren();
+    const ul = document.createElement('ul');
+    lista.forEach((t) => { const li = document.createElement('li'); li.textContent = t; ul.append(li); });
+    box.append(ul);
+    box.hidden = false;
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('#error').hidden = true;
+    const fd = new FormData(form);
+    const continua = fd.get('continua');
+    const alumnos = continua === 'si'
+      ? [...document.querySelectorAll('.alumno')].map((b) => ({
+          nombre: $('[name=a-nombre]', b).value,
+          dni: $('[name=a-dni]', b).value,
+          gradoActual: $('[name=a-actual]', b).value,
+          gradoSiguiente: $('[name=a-siguiente]', b).value,
+        }))
+      : [];
+    const btn = $('#btn-enviar');
+    btn.disabled = true;
+    btn.textContent = 'Enviando…';
+    try {
+      const r = await fetch('/api/continuidad', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nombre: fd.get('nombre'), dni: fd.get('dni'), telefono: fd.get('telefono'),
+          continua, alumnos, web: fd.get('web'),
+        }),
+      });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error((data.errores || ['No pudimos enviar su respuesta.']).join('\n'));
+      const n = alumnos.length;
+      $('#gracias-detalle').textContent = continua === 'si'
+        ? `Registramos la continuidad de ${n === 1 ? '1 alumno' : n + ' alumnos'} para el año 2027. Nos pondremos en contacto con usted para los siguientes pasos.`
+        : 'Registramos su respuesta. Gracias por avisarnos.';
+      $('#banda').hidden = true;
+      $('#principal').hidden = true;
+      $('#gracias').hidden = false;
+      montarGallito($('#escena-gracias'), '¡Gracias!');
+      window.scrollTo({ top: 0 });
+    } catch (err) {
+      mostrarErrores(err.message ? err.message.split('\n') : ['No pudimos enviar su respuesta. Revise su conexión e intente de nuevo.']);
+      btn.disabled = false;
+      btn.textContent = 'Enviar respuesta';
+    }
+  });
+
+  fetch('/api/grados').then((r) => r.json()).then((d) => { GRADOS = d.grados; MAX = d.maxAlumnos; });
+})();
+</script>
+</body>
+</html>
