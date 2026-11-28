@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TARPUY MATRICULA 2027 - Formulario de continuidad</title>
+<meta name="theme-color" content="#0E2A6B">
+<link rel="icon" href="logo.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root {
+  --marino-900: #081B4B;
+  --marino: #0E2A6B;
+  --marino-600: #1A3F94;
+  --verde: #7ED957;
+  --verde-claro: #B8F27A;
+  --verde-fondo: #CDF0A6;
+  --menta: #EAF8DD;
+  --tinta: #0B1F4D;
+  --naranja: #F4531B;
+  --error: #B3261E;
+  --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --texto: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--menta); color: var(--tinta); font: 400 1.0625rem/1.5 var(--texto); overflow-x: hidden; }
+[hidden] { display: none !important; }
+
+/* ================= HERO ================= */
+.hero { position: relative; color: #fff; overflow: hidden;
+  background:
+    radial-gradient(720px 460px at 82% 38%, rgba(60,110,230,.55), transparent 65%),
+    radial-gradient(500px 340px at 8% 100%, rgba(126,217,87,.18), transparent 70%),
+    linear-gradient(180deg, var(--marino-900), var(--marino)); }
+.hero__in { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; padding: 36px 20px 96px;
+  display: grid; grid-template-columns: 1.05fr .95fr; gap: 8px 24px; align-items: center; }
+.hero__texto { max-width: 520px; }
+.logo { display: block; width: 168px; height: auto; margin: 0 0 18px; animation: flota 5.5s ease-in-out infinite;
+  filter: drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 14px 18px rgba(0,0,0,.4)) drop-shadow(0 0 22px rgba(184,242,122,.35)); }
+@keyframes flota { 0%,100% { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(-12px) rotate(1.2deg); } }
+h1 { margin: 0; font: 800 clamp(2.2rem, 6.4vw, 3.7rem)/1 var(--display); letter-spacing: -.015em; }
+h1 span { display: block; }
+h1 .ano { color: var(--verde-claro); }
+.sub { margin: 12px 0 0; display: inline-block; padding: 6px 16px; border-radius: 999px; background: var(--verde); color: var(--marino-900); font: 800 clamp(1rem, 2.6vw, 1.25rem)/1.2 var(--display); }
+.intro { margin: 18px 0 0; max-width: 36ch; color: #D3E0FF; font-size: 1.1rem; }
+
+/* hojas que suben */
+.hojas { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.hoja { position: absolute; bottom: -50px; border-radius: 0 100% 0 100%; opacity: 0; animation: sube linear infinite; }
+@keyframes sube {
+  0% { transform: translate(0,0) rotate(0); opacity: 0; }
+  10% { opacity: .42; }
+  50% { transform: translate(36px,-320px) rotate(130deg); }
+  90% { opacity: .3; }
+  100% { transform: translate(-26px,-720px) rotate(280deg); opacity: 0; }
+}
+
+/* ================= GALLITO ================= */
+.escena { position: relative; width: min(100%, 440px); margin: 0 auto; }
+.escena > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.halo { transform-box: view-box; transform-origin: 205px 170px; animation: halo 4.5s ease-in-out infinite; }
+@keyframes halo { 0%,100% { transform: scale(.94); opacity: .8; } 50% { transform: scale(1.06); opacity: 1; } }
+
+.ave { transform-box: view-box; transform-origin: 210px 300px; animation: llegada 3s both; }
+@keyframes llegada {
+  0%   { transform: translate(560px,-320px) rotate(16deg) scale(.7); animation-timing-function: cubic-bezier(.3,.55,.4,1); }
+  72%  { transform: translate(16px,-36px) rotate(-5deg) scale(.99); animation-timing-function: ease-in-out; }
+  86%  { transform: translate(0,-20px) rotate(2deg) scale(1); animation-timing-function: ease-in; }
+  100% { transform: translate(0,0) rotate(0) scale(1); }
+}
+.ala { transform-box: view-box; transform-origin: 200px 168px; animation: aleteo .2s ease-in-out 13 alternate, pliegue .4s ease-out 2.6s forwards; }
+@keyframes aleteo { from { transform: rotate(-82deg); } to { transform: rotate(8deg); } }
+@keyframes pliegue { from { transform: rotate(-82deg); } to { transform: rotate(0); } }
+.ala-lejana { animation: aleteo .2s ease-in-out .06s 13 alternate, lejana 3s linear forwards; }
+@keyframes lejana { 0%,82% { opacity: 1; } 100% { opacity: 0; } }
+.cabeza { transform-box: view-box; transform-origin: 160px 180px; animation: mirar 5s ease-in-out 3.2s infinite; }
+@keyframes mirar { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-4deg); } 55% { transform: rotate(3deg); } 80% { transform: rotate(-1deg); } }
+.cresta { transform-box: view-box; transform-origin: 164px 145px; animation: cresta 3.6s ease-in-out 3s infinite; }
+@keyframes cresta { 0%,100% { transform: scale(1); } 40% { transform: scale(1.045,1.06); } 60% { transform: scale(.99,1); } }
+.cuerpo { transform-box: view-box; transform-origin: 200px 280px; animation: respira 3.2s ease-in-out 3s infinite; }
+@keyframes respira { 0%,100% { transform: scale(1); } 50% { transform: scale(1.012,1.018); } }
+.cola { transform-box: view-box; transform-origin: 262px 250px; animation: cola 4s ease-in-out 3.4s infinite; }
+@keyframes cola { 0%,88%,100% { transform: rotate(0); } 92% { transform: rotate(-6deg); } 96% { transform: rotate(2deg); } }
+.parpado { transform-box: fill-box; transform-origin: center; transform: scaleY(0); animation: parpadeo 5s linear 3s infinite; }
+@keyframes parpadeo { 0%,93%,100% { transform: scaleY(0); } 96% { transform: scaleY(1); } }
+
+.globo { position: absolute; z-index: 2; top: 6%; right: 10%; margin: 0; padding: 9px 16px; background: #fff; color: var(--marino); border-radius: 18px 18px 4px 18px;
+  font: 800 1.05rem/1.2 var(--display); box-shadow: 0 8px 20px rgba(0,0,0,.25); opacity: 0; transform-origin: 90% 100%; animation: pop .55s cubic-bezier(.3,1.6,.5,1) 3.1s forwards; }
+@keyframes pop { from { opacity: 0; transform: scale(.4) rotate(-6deg); } to { opacity: 1; transform: none; } }
+.chispa { position: absolute; width: 16px; height: 16px; background: var(--verde-claro); opacity: 0;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: chispa 2.4s ease-in-out infinite; }
+@keyframes chispa { 0%,100% { opacity: 0; transform: scale(.3) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+
+/* ================= BANDAS ================= */
+.sec { position: relative; padding: 46px 20px 40px; }
+.sec::before { content: ""; position: absolute; left: 0; right: 0; top: -46px; height: 48px;
+  background-repeat: repeat-x; background-position-y: 100%; background-size: 1200px 46px; animation: olas 20s linear infinite; }
+@keyframes olas { to { background-position-x: -1200px; } }
+.sec--menta { background: var(--menta); color: var(--tinta); }
+.sec--marino { background: var(--marino); color: #fff; }
+.sec--verde { background: var(--verde-fondo); color: var(--tinta); }
+.sec--menta::before  { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 46'%3E%3Cpath fill='%23EAF8DD' d='M0 46V26C100 4 200 4 300 26S500 48 600 26S700 4 900 26S1100 48 1200 26V46Z'/%3E%3C/svg%3E"); }
+.sec--marino::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 46'%3E%3Cpath fill='%230E2A6B' d='M0 46V26C100 4 200 4 300 26S500 48 600 26S700 4 900 26S1100 48 1200 26V46Z'/%3E%3C/svg%3E"); }
+.sec--verde::before  { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 46'%3E%3Cpath fill='%23CDF0A6' d='M0 46V26C100 4 200 4 300 26S500 48 600 26S700 4 900 26S1100 48 1200 26V46Z'/%3E%3C/svg%3E"); }
+.sec__in { max-width: 640px; margin: 0 auto; }
+html.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.3,1); }
+html.js .reveal.visto { opacity: 1; transform: none; }
+
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { display: flex; align-items: center; gap: 12px; padding: 0; margin-bottom: 20px; font: 800 clamp(1.3rem, 4vw, 1.6rem)/1.15 var(--display); }
+.paso { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font: 800 1.15rem var(--display); background: var(--marino); color: var(--verde-claro); }
+.sec--marino .paso { background: var(--verde); color: var(--marino-900); }
+
+label.campo { display: block; margin-bottom: 16px; font-weight: 700; font-size: .95rem; }
+.campo input, .campo select { display: block; width: 100%; height: 50px; margin-top: 6px; padding: 0 14px; font: 500 1rem var(--texto); color: var(--tinta); background: #fff;
+  border: 2px solid rgba(14,42,107,.28); border-radius: 10px; transition: border-color .15s, box-shadow .15s; }
+.campo input:hover, .campo select:hover { border-color: var(--marino-600); }
+.campo input:focus, .campo select:focus { outline: none; border-color: var(--marino); box-shadow: 0 0 0 4px rgba(126,217,87,.7); }
+.campo input:user-invalid, .campo select:user-invalid { border-color: var(--error); }
+.fila { display: grid; gap: 0 16px; grid-template-columns: 1fr; }
+@media (min-width: 560px) { .fila { grid-template-columns: 1fr 1fr; } }
+:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; }
+
+.pregunta { margin: 0 0 14px; font-weight: 700; font-size: 1.15rem; color: #DCE8FF; }
+.opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.opcion { position: relative; }
+.opcion input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+.opcion span { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 64px; border: 2.5px solid var(--verde); border-radius: 14px; color: #fff;
+  font: 800 1.35rem var(--display); transition: background .2s, color .2s, transform .2s; }
+.opcion:hover span { background: rgba(126,217,87,.14); transform: translateY(-2px); }
+.opcion input:checked + span { background: var(--verde); color: var(--marino-900); animation: marca .35s cubic-bezier(.3,1.7,.5,1); }
+.opcion input:checked + span::before { content: "✓"; font-weight: 800; }
+.opcion input:focus-visible + span { outline: 3px solid #fff; outline-offset: 3px; }
+@keyframes marca { 0% { transform: scale(.94); } 100% { transform: scale(1); } }
+
+.alumno { padding: 20px 18px 4px; margin-bottom: 18px; background: #fff; border-left: 7px solid var(--marino); border-radius: 6px 16px 16px 6px; box-shadow: 0 8px 22px rgba(14,42,107,.12); animation: entra .5s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes entra { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+.alumno__cab { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.alumno__cab h3 { margin: 0; font: 800 1.15rem var(--display); color: var(--marino); }
+.quitar { background: none; border: 0; padding: 6px; color: var(--error); font: 700 .9rem var(--texto); text-decoration: underline; cursor: pointer; }
+.agregar { width: 100%; min-height: 54px; background: transparent; color: var(--marino); border: 2.5px dashed var(--marino); border-radius: 14px; font: 800 1.05rem var(--display); cursor: pointer; transition: background .2s, transform .2s; }
+.agregar:hover { background: #fff; transform: translateY(-2px); }
+
+.error { margin: 0 0 20px; padding: 14px 16px; background: #FFE9E6; color: var(--error); border-left: 6px solid var(--error); border-radius: 6px; font-weight: 500; }
+.error ul { margin: 0; padding-left: 18px; }
+.enviar { position: relative; display: block; width: 100%; min-height: 64px; overflow: hidden; background: var(--verde); color: var(--marino-900); border: 0; border-radius: 16px; font: 800 1.35rem var(--display); cursor: pointer;
+  box-shadow: 0 8px 0 #4DA52F, 0 14px 24px rgba(0,0,0,.25); transition: transform .15s, box-shadow .15s, background .2s; }
+.enviar::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-20deg); animation: brillo 4s ease-in-out 1.5s infinite; }
+@keyframes brillo { 0%,60% { left: -60%; } 100% { left: 140%; } }
+.enviar:hover { background: var(--verde-claro); transform: translateY(-2px); }
+.enviar:active { transform: translateY(6px); box-shadow: 0 2px 0 #4DA52F; }
+.enviar:disabled { opacity: .75; cursor: wait; }
+.trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.pie { margin: 22px 0 0; text-align: center; color: #AFC3F2; font-size: .9rem; }
+
+/* ================= GRACIAS ================= */
+.gracias { position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px 20px 56px; text-align: center; color: #fff; overflow: hidden;
+  background: radial-gradient(640px 420px at 50% 36%, rgba(60,110,230,.55), transparent 70%), linear-gradient(180deg, var(--marino-900), var(--marino)); }
+.gracias .logo { width: 110px; margin-bottom: 4px; }
+.gracias .escena { width: min(100%, 460px); }
+.gracias .globo { top: 2%; right: 8%; font-size: 1.3rem; color: var(--marino); margin: 0; }
+.gracias h2 { margin: 6px 0 10px; font: 800 clamp(2rem, 6vw, 3.1rem)/1.05 var(--display); }
+.gracias h2 em { font-style: normal; color: var(--verde-claro); }
+.gracias p { margin: 0 auto 12px; max-width: 46ch; color: #D3E0FF; }
+.gracias .nota { font-size: .95rem; color: #AFC3F2; }
+.confeti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+.confeti i { position: absolute; top: -30px; opacity: 0; animation: cae linear forwards; }
+@keyframes cae { 0% { opacity: 0; transform: translate(0,0) rotate(0); } 8% { opacity: 1; } 100% { opacity: .9; transform: translate(var(--dx), 112vh) rotate(var(--giro)); } }
+
+@media (max-width: 820px) {
+  .hero__in { grid-template-columns: 1fr; padding-bottom: 80px; text-align: center; }
+  .hero__texto { margin: 0 auto; }
+  .logo { margin-left: auto; margin-right: auto; width: 140px; }
+  .intro { margin-left: auto; margin-right: auto; }
+  .escena { width: min(100%, 380px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .globo { opacity: 1; }
+  html.js .reveal { opacity: 1; transform: none; }
+  .hoja, .chispa { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hojas" id="hojas" aria-hidden="true"></div>
+  <div class="hero__in">
+    <div class="hero__texto">
+      <img class="logo" src="logo.webp" alt="Colegio Tarpuy" width="168" height="182">
+      <h1><span>TARPUY</span><span>MATRICULA <b class="ano">2027</b></span></h1>
+      <p class="sub">Formulario de continuidad</p>
+      <p class="intro">Cuéntenos si sus hijos continúan el próximo año. Le tomará menos de dos minutos.</p>
+    </div>
+    <div class="escena" id="escena-inicio"></div>
+  </div>
+</header>
+
+<main id="principal">
+  <form id="form">
+    <section class="sec sec--menta reveal">
+      <div class="sec__in">
+        <fieldset>
+          <legend><span class="paso">1</span>Datos del padre de familia</legend>
+          <label class="campo">Nombres y apellidos del apoderado
+            <input name="nombre" autocomplete="name" required minlength="3" maxlength="120">
+          </label>
+          <div class="fila">
+            <label class="campo">DNI del apoderado
+              <input name="dni" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="off" required title="8 números">
+            </label>
+            <label class="campo">Teléfono
+              <input name="telefono" type="tel" autocomplete="tel" pattern="[0-9+ ]{7,15}" maxlength="15" required title="Solo números">
+            </label>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="sec sec--marino reveal">
+      <div class="sec__in">
+        <fieldset>
+          <legend><span class="paso">2</span>Continuidad de su(s) menor(es) hijo(s)</legend>
+          <p class="pregunta" id="q-continua">¿Continúa para el año 2027?</p>
+          <div class="opciones" role="radiogroup" aria-labelledby="q-continua">
+            <label class="opcion"><input type="radio" name="continua" value="si" required><span>Sí</span></label>
+            <label class="opcion"><input type="radio" name="continua" value="no"><span>No</span></label>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="sec sec--verde" id="band-alumnos" hidden>
+      <div class="sec__in">
+        <fieldset id="sec-alumnos" disabled>
+          <legend><span class="paso">3</span>Datos del alumno</legend>
+          <div id="lista-alumnos"></div>
+          <button type="button" class="agregar" id="btn-agregar">+ Agregar otro hijo</button>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="sec sec--marino reveal">
+      <div class="sec__in">
+        <div class="trampa" aria-hidden="true">
+          <label>No llenar este campo <input name="web" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <div class="error" id="error" role="alert" hidden></div>
+        <button class="enviar" type="submit" id="btn-enviar">Enviar respuesta</button>
+        <p class="pie">Colegio Tarpuy · Matrícula 2027</p>
+      </div>
+    </section>
+  </form>
+</main>
+
+<section class="gracias" id="gracias" hidden aria-live="polite">
+  <img class="logo" src="logo.webp" alt="Colegio Tarpuy" width="110" height="119">
+  <div class="escena" id="escena-gracias"></div>
+  <h2>¡Gracias, <em>familia Tarpuy</em>!</h2>
+  <p id="gracias-detalle"></p>
+  <p class="nota">Si necesita corregir algo, vuelva a enviar el formulario con el mismo DNI del apoderado: se guarda su última respuesta.</p>
+</section>
+
+<template id="tpl-gallito">
+<svg viewBox="0 0 420 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gallito de las rocas, ave nacional del Perú">
+  <defs>
+    <radialGradient id="g-cuerpo" cx="38%" cy="32%" r="78%">
+      <stop offset="0" stop-color="#FF9442"/><stop offset=".5" stop-color="#F4531B"/><stop offset="1" stop-color="#B92509"/>
+    </radialGradient>
+    <radialGradient id="g-cresta" cx="48%" cy="82%" r="85%">
+      <stop offset="0" stop-color="#FF8332"/><stop offset=".55" stop-color="#F24A19"/><stop offset="1" stop-color="#A81F08"/>
+    </radialGradient>
+    <linearGradient id="g-ala" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#39414B"/><stop offset="1" stop-color="#0B0D11"/>
+    </linearGradient>
+    <linearGradient id="g-plata" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4F7F8"/><stop offset="1" stop-color="#9AA7AF"/>
+    </linearGradient>
+    <linearGradient id="g-rama" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9A6E48"/><stop offset="1" stop-color="#53361F"/>
+    </linearGradient>
+    <radialGradient id="g-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#B8F27A" stop-opacity=".55"/><stop offset=".6" stop-color="#7ED957" stop-opacity=".18"/><stop offset="1" stop-color="#7ED957" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <circle class="halo" cx="205" cy="170" r="190" fill="url(#g-halo)"/>
+
+  <!-- rama con musgo y hojas -->
+  <g class="rama">
+    <path d="M-6 314 C70 296 182 312 300 300 C352 295 402 290 426 296 L426 320 C382 318 332 326 290 328 C190 334 70 326 -6 334 Z" fill="url(#g-rama)"/>
+    <path d="M20 322 q40 -6 80 0 M150 324 q50 -5 100 -1 M290 314 q40 -4 90 -4" stroke="#3E2814" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55"/>
+    <path d="M30 312 C60 300 96 304 118 310 C96 314 60 316 30 312 Z M262 304 C292 296 330 298 352 302 C330 308 292 308 262 304 Z" fill="#7ED04B"/>
+    <path d="M44 310 C70 303 98 306 112 310 C92 312 66 313 44 310 Z" fill="#3E8E3A" opacity=".8"/>
+    <path d="M18 312 C-6 286 -10 262 6 240 C22 262 28 288 18 312 Z" fill="#2E8B57"/>
+    <path d="M30 311 C14 280 26 250 52 236 C58 264 50 292 30 311 Z" fill="#7ED957"/>
+    <path d="M44 312 C46 286 68 262 96 258 C94 284 76 304 44 312 Z" fill="#3FA34D" opacity=".9"/>
+    <path d="M360 302 C386 280 408 276 420 282 C410 298 386 308 360 302 Z" fill="#7ED957"/>
+    <path d="M372 304 C392 292 410 296 420 306 C404 312 386 312 372 304 Z" fill="#2E8B57"/>
+  </g>
+
+  <g class="ave">
+    <!-- ala lejana (solo se ve al volar) -->
+    <g class="ala ala-lejana">
+      <path d="M196 156 C262 128 330 170 340 246 C300 270 244 252 208 214 Z" fill="#0B0D11"/>
+    </g>
+
+    <!-- cola -->
+    <g class="cola">
+      <path d="M262 244 C312 258 350 282 366 316 C342 328 306 312 268 276 Z" fill="#14171C"/>
+      <path d="M258 256 C298 282 328 312 334 340 C312 342 288 326 258 290 Z" fill="#1E242B"/>
+      <path d="M252 266 C278 298 294 326 292 350 C274 346 258 322 246 294 Z" fill="#12151A"/>
+      <path d="M270 252 C312 268 342 290 356 314 M262 266 C296 290 320 316 326 336" stroke="#3A434C" stroke-width="1.6" fill="none" opacity=".7"/>
+    </g>
+
+    <!-- patas -->
+    <g stroke="#EAA83A" stroke-width="5" stroke-linecap="round" fill="none">
+      <path d="M170 288 L168 307 M158 308 q9 -5 20 0"/>
+      <path d="M218 292 L220 309 M208 310 q9 -5 20 0"/>
+    </g>
+
+    <!-- cuerpo -->
+    <g class="cuerpo">
+      <path d="M150 148 C112 168 100 226 132 266 C156 294 220 300 260 280 C298 256 316 212 298 174 C280 138 208 122 150 148 Z" fill="url(#g-cuerpo)"/>
+      <ellipse cx="160" cy="236" rx="30" ry="40" fill="#FFA050" opacity=".32"/>
+      <ellipse cx="274" cy="232" rx="34" ry="48" fill="#8F1A05" opacity=".22"/>
+      <g stroke-linecap="round" fill="none">
+        <path d="M118 206 q10 -7 22 -1 M114 224 q12 -8 26 -1 M118 242 q12 -8 26 -2 M128 258 q12 -7 26 -1 M140 272 q12 -6 26 -1" stroke="#FFB677" stroke-width="2.6" opacity=".75"/>
+        <path d="M136 196 q10 -6 20 -1 M132 214 q12 -7 24 -1 M138 232 q12 -7 24 -1 M150 250 q12 -6 24 -1" stroke="#C72D0B" stroke-width="2" opacity=".5"/>
+        <path d="M150 148 C112 168 100 226 132 266" stroke="#FFC08A" stroke-width="2.4" opacity=".6"/>
+      </g>
+    </g>
+
+    <!-- ala cercana -->
+    <g class="ala">
+      <path d="M196 160 C256 142 322 188 332 262 C290 290 234 272 204 226 C194 206 190 182 196 160 Z" fill="url(#g-ala)"/>
+      <path d="M206 176 C236 166 270 180 292 208 M208 194 C238 188 268 202 286 226" stroke="#4A545E" stroke-width="1.8" fill="none" opacity=".7" stroke-linecap="round"/>
+      <g stroke="#7D8A93" stroke-width=".9">
+        <path d="M214 214 C240 214 264 232 272 256 C246 256 224 240 214 214 Z" fill="url(#g-plata)"/>
+        <path d="M238 206 C268 208 294 232 300 262 C272 262 248 242 238 206 Z" fill="url(#g-plata)"/>
+        <path d="M264 198 C296 206 320 234 322 268 C296 262 272 238 264 198 Z" fill="url(#g-plata)"/>
+      </g>
+      <path d="M222 224 C238 226 254 238 262 252 M248 218 C266 222 284 238 292 256 M274 212 C294 222 308 240 313 258" stroke="#8795A0" stroke-width="1.1" fill="none" opacity=".8"/>
+    </g>
+
+    <!-- cabeza y cresta -->
+    <g class="cabeza">
+      <path d="M104 160 C104 128 150 118 186 134 C214 146 214 190 190 214 C160 222 120 206 104 160 Z" fill="url(#g-cuerpo)"/><ellipse cx="150" cy="160" rx="48" ry="38" fill="url(#g-cuerpo)"/>
+      <path d="M106 148 L64 160 C72 170 92 174 112 166 Z" fill="#F7C85A" stroke="#C9902A" stroke-width="1.4"/>
+      <path d="M92 160 q6 1 10 -1" stroke="#B97A1E" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <g class="cresta">
+        <path d="M78 152 C52 86 98 20 164 22 C232 24 260 92 234 152 C198 126 130 124 78 152 Z" fill="url(#g-cresta)" stroke="#8F1A05" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M98 142 C78 96 112 46 164 48 C216 50 238 96 220 140" stroke="#5E1003" stroke-width="2.6" fill="none" opacity=".55" stroke-linecap="round"/>
+        <g stroke="#B72509" stroke-width="1.5" opacity=".55" stroke-linecap="round">
+          <path d="M164 128 L100 70 M164 128 L124 46 M164 128 L156 36 M164 128 L190 38 M164 128 L218 52 M164 128 L240 90"/>
+        </g>
+        <ellipse cx="132" cy="56" rx="30" ry="10" fill="#fff" opacity=".12" transform="rotate(-24 132 56)"/><path d="M86 148 C62 88 102 30 164 32 C226 34 252 92 230 148" stroke="#FFB27A" stroke-width="5" stroke-dasharray="1.6 4.2" stroke-linecap="round" fill="none" opacity=".55"/>
+      </g>
+      <circle cx="118" cy="158" r="10.5" fill="#FFF4B8" stroke="#C9902A" stroke-width="1.6"/>
+      <circle cx="116" cy="158" r="5.2" fill="#12151A"/>
+      <circle cx="113.8" cy="155.6" r="1.9" fill="#fff"/>
+      <circle class="parpado" cx="118" cy="158" r="11.4" fill="#F0501C"/>
+    </g>
+  </g>
+</svg>
+
+</template>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const form = $('#form');
+  let GRADOS = [];
+  let MAX = 8;
+  let uid = 0;
+
+  // ---- Gallito: se monta de nuevo cada vez para repetir la animación ----
+  function montarGallito(el, texto) {
+    const k = ++uid; // ids únicos para que los degradados no choquen entre copias
+    const svg = $('#tpl-gallito').innerHTML
+      .replace(/id="(g-[\w-]+)"/g, `id="$1-${k}"`)
+      .replace(/url\(#(g-[\w-]+)\)/g, `url(#$1-${k})`);
+    el.innerHTML = `<p class="globo">${texto}</p>${svg}`;
+    [[8, 14], [88, 30], [14, 54], [78, 8], [94, 62], [2, 36]].forEach(([x, y], i) => {
+      const c = document.createElement('i');
+      c.className = 'chispa';
+      c.style.cssText = `left:${x}%;top:${y}%;animation-delay:${3.2 + i * 0.45}s;width:${12 + (i % 3) * 5}px;height:${12 + (i % 3) * 5}px`;
+      el.append(c);
+    });
+  }
+  montarGallito($('#escena-inicio'), '¡Bienvenidos!');
+
+  // ---- Hojas que suben en la cabecera ----
+  const colores = ['#7ED957', '#B8F27A', '#3FA34D', '#5C8BFF', '#FFFFFF'];
+  const hojas = $('#hojas');
+  for (let i = 0; i < 16; i++) {
+    const h = document.createElement('span');
+    const t = 12 + Math.random() * 26;
+    h.className = 'hoja';
+    h.style.cssText = `left:${Math.random() * 100}%;width:${t}px;height:${t}px;background:${colores[i % colores.length]};animation-duration:${14 + Math.random() * 14}s;animation-delay:${-Math.random() * 20}s`;
+    hojas.append(h);
+  }
+
+  // ---- Aparición al hacer scroll ----
+  const io = 'IntersectionObserver' in window
+    ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { threshold: 0.12 })
+    : null;
+  document.querySelectorAll('.reveal').forEach((el) => io ? io.observe(el) : el.classList.add('visto'));
+
+  // ---- Alumnos ----
+  const opcionesGrados = (sel) =>
+    '<option value="">Seleccione</option>' + GRADOS.map((g) => `<option${g === sel ? ' selected' : ''}>${g}</option>`).join('');
+
+  function nuevoAlumno() {
+    const div = document.createElement('div');
+    div.className = 'alumno';
+    div.innerHTML = `
+      <div class="alumno__cab"><h3></h3><button type="button" class="quitar">Quitar</button></div>
+      <label class="campo">Nombres y apellidos del alumno
+        <input name="a-nombre" required minlength="3" maxlength="120" autocomplete="off"></label>
+      <div class="fila">
+        <label class="campo">Grado actual<select name="a-actual" required>${opcionesGrados()}</select></label>
+        <label class="campo">DNI del alumno
+          <input name="a-dni" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" required autocomplete="off" title="8 números"></label>
+      </div>
+      <label class="campo">Grado al que pasa en 2027<select name="a-siguiente" required>${opcionesGrados()}</select></label>`;
+    const actual = $('[name=a-actual]', div);
+    const sig = $('[name=a-siguiente]', div);
+    actual.addEventListener('change', () => { // sugerimos el grado siguiente; se puede cambiar
+      if (sig.dataset.manual) return;
+      const i = GRADOS.indexOf(actual.value);
+      sig.value = i >= 0 && GRADOS[i + 1] ? GRADOS[i + 1] : '';
+    });
+    sig.addEventListener('change', () => { sig.dataset.manual = '1'; });
+    $('.quitar', div).addEventListener('click', () => { div.remove(); renumerar(); });
+    return div;
+  }
+  function renumerar() {
+    const bloques = [...document.querySelectorAll('.alumno')];
+    bloques.forEach((b, i) => { $('h3', b).textContent = `Alumno ${i + 1}`; $('.quitar', b).hidden = bloques.length === 1; });
+    $('#btn-agregar').hidden = bloques.length >= MAX;
+  }
+  function agregarAlumno() { $('#lista-alumnos').append(nuevoAlumno()); renumerar(); }
+
+  form.addEventListener('change', (e) => {
+    if (e.target.name !== 'continua') return;
+    const si = e.target.value === 'si';
+    $('#band-alumnos').hidden = !si;
+    $('#sec-alumnos').disabled = !si; // un grupo deshabilitado no se valida ni se envía
+    if (si && !$('.alumno')) agregarAlumno();
+    if (si) setTimeout(() => $('#band-alumnos').scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  });
+  $('#btn-agregar').addEventListener('click', agregarAlumno);
+
+  function mostrarErrores(lista) {
+    const box = $('#error');
+    box.replaceChildren();
+    const ul = document.createElement('ul');
+    lista.forEach((t) => { const li = document.createElement('li'); li.textContent = t; ul.append(li); });
+    box.append(ul);
+    box.hidden = false;
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  // ---- Confeti de hojas ----
+  function confeti() {
+    const cont = document.createElement('div');
+    cont.className = 'confeti';
+    const cols = ['#7ED957', '#B8F27A', '#FFFFFF', '#F4531B', '#5C8BFF'];
+    for (let i = 0; i < 46; i++) {
+      const p = document.createElement('i');
+      const t = 8 + Math.random() * 12;
+      p.style.cssText = `left:${Math.random() * 100}%;width:${t}px;height:${i % 3 ? t : t * .5}px;background:${cols[i % cols.length]};` +
+        `border-radius:${i % 2 ? '0 100% 0 100%' : '2px'};--dx:${(Math.random() - .5) * 220}px;--giro:${300 + Math.random() * 600}deg;` +
+        `animation-duration:${3.5 + Math.random() * 3}s;animation-delay:${2.6 + Math.random() * 2.2}s`;
+      cont.append(p);
+    }
+    document.body.append(cont);
+    setTimeout(() => cont.remove(), 11000);
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('#error').hidden = true;
+    const fd = new FormData(form);
+    const continua = fd.get('continua');
+    const alumnos = continua === 'si'
+      ? [...document.querySelectorAll('.alumno')].map((b) => ({
+          nombre: $('[name=a-nombre]', b).value, dni: $('[name=a-dni]', b).value,
+          gradoActual: $('[name=a-actual]', b).value, gradoSiguiente: $('[name=a-siguiente]', b).value,
+        }))
+      : [];
+    const btn = $('#btn-enviar');
+    btn.disabled = true;
+    btn.textContent = 'Enviando…';
+    try {
+      const r = await fetch('/api/continuidad', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nombre: fd.get('nombre'), dni: fd.get('dni'), telefono: fd.get('telefono'), continua, alumnos, web: fd.get('web') }),
+      });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error((data.errores || ['No pudimos enviar su respuesta.']).join('\n'));
+      const n = alumnos.length;
+      $('#gracias-detalle').textContent = continua === 'si'
+        ? `Registramos la continuidad de ${n === 1 ? '1 alumno' : n + ' alumnos'} para el año 2027.`
+        : 'Registramos su respuesta. Gracias por avisarnos.';
+      document.querySelector('.hero').hidden = true;
+      $('#principal').hidden = true;
+      $('#gracias').hidden = false;
+      montarGallito($('#escena-gracias'), '¡Gracias!');
+      confeti();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } catch (err) {
+      mostrarErrores(err.message ? err.message.split('\n') : ['No pudimos enviar su respuesta. Revise su conexión e intente de nuevo.']);
+      btn.disabled = false;
+      btn.textContent = 'Enviar respuesta';
+    }
+  });
+
+  fetch('/api/grados').then((r) => r.json()).then((d) => {
+    GRADOS = d.grados; MAX = d.maxAlumnos;
+    document.querySelectorAll('select[name=a-actual], select[name=a-siguiente]').forEach((s) => { const v = s.value; s.innerHTML = opcionesGrados(v); });
+  });
+})();
+</script>
+</body>
+</html>
